@@ -63,7 +63,7 @@ impl Rule for TableColumnCount {
         for node in &doc.nodes {
             if let Node::TableCell(cell) = node {
                 in_table = true;
-                let entry = current.entry(cell.row).or_insert((0, cell.position.clone()));
+                let entry = current.entry(cell.row as usize).or_insert((0, cell.position.clone()));
                 entry.0 += 1;
             } else if in_table && !matches!(node, Node::TableAlign(_)) {
                 flush(&current, &mut diagnostics);
